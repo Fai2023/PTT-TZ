@@ -41,9 +41,6 @@ export default function Contact() {
                     +(255) 763-001-100
                   </a>
                   <p className="text-sm text-gray-500 mt-2">{t('salesTeam')}</p>
-                  <a href="tel:+255784670504" className="block text-gray-600 hover:text-phoenix-600">
-                    +(255) 784-670-504
-                  </a>
                   <a href="tel:+255758199408" className="block text-gray-600 hover:text-phoenix-600">
                     +(255) 758-199-408
                   </a>

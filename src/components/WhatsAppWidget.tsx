@@ -10,7 +10,7 @@ export default function WhatsAppWidget() {
     setIsTyping(true);
     setTimeout(() => {
       const message = encodeURIComponent(t('whatsappMessage'));
-      window.open(`https://wa.me/255784670504?text=${message}`, '_blank');
+      window.open(`https://wa.me/255758199408?text=${message}`, '_blank');
       setIsTyping(false);
     }, 2000);
   };
