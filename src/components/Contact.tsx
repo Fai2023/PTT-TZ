@@ -37,15 +37,15 @@ export default function Contact() {
               <div className="ml-4">
                 <h3 className="text-lg font-semibold text-gray-900">{t('phone')}</h3>
                 <div className="space-y-2">
-                  <a href="tel:+255754770777" className="block text-gray-600 hover:text-phoenix-600">
-                    +(255) 754-770-777
+                  <a href="tel:+255763001100" className="block text-gray-600 hover:text-phoenix-600">
+                    +(255) 763-001-100
                   </a>
                   <p className="text-sm text-gray-500 mt-2">{t('salesTeam')}</p>
                   <a href="tel:+255784670504" className="block text-gray-600 hover:text-phoenix-600">
                     +(255) 784-670-504
                   </a>
-                  <a href="tel:+255742670504" className="block text-gray-600 hover:text-phoenix-600">
-                    +(255) 742-670-504
+                  <a href="tel:+255758199408" className="block text-gray-600 hover:text-phoenix-600">
+                    +(255) 758-199-408
                   </a>
                 </div>
               </div>
