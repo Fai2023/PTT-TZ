@@ -72,9 +72,9 @@ export default function LeadCaptureModal({ document: doc, onClose }: LeadCapture
 
     await new Promise((r) => setTimeout(r, 600));
 
-    addDownloadLog(doc.id, doc.title, lead);
+    addDownloadLog(doc.id, t(doc.titleKey), lead);
     storeLead(lead);
-    downloadDocument(doc);
+    downloadDocument(doc, t(doc.titleKey), t(doc.descriptionKey));
 
     setSubmitting(false);
     setSuccess(true);
@@ -126,7 +126,7 @@ export default function LeadCaptureModal({ document: doc, onClose }: LeadCapture
                     </div>
                     <div>
                       <h3 className="text-lg font-bold text-gray-900">{t('downloadDocument')}</h3>
-                      <p className="text-xs text-gray-500 truncate max-w-[180px] xs:max-w-[220px]">{doc.title}</p>
+                      <p className="text-xs text-gray-500 truncate max-w-[180px] xs:max-w-[220px]">{t(doc.titleKey)}</p>
                     </div>
                   </div>
                   <button

@@ -1,6 +1,6 @@
 import type { DocumentItem } from '../data/documents';
 
-function buildPDFContent(doc: DocumentItem): string {
+function buildPDFContent(doc: DocumentItem, title: string, description: string): string {
   const now = new Date().toLocaleString();
   const lines = [
     'PHOENIX TANZANIA',
@@ -9,7 +9,7 @@ function buildPDFContent(doc: DocumentItem): string {
     'info@phoenix.tz | +255 754 770 777',
     '',
     '='.repeat(60),
-    doc.title.toUpperCase(),
+    title.toUpperCase(),
     '='.repeat(60),
     '',
     `Category: ${doc.category}`,
@@ -19,7 +19,7 @@ function buildPDFContent(doc: DocumentItem): string {
     '-'.repeat(60),
     'DESCRIPTION',
     '-'.repeat(60),
-    doc.description,
+    description,
     '',
     '-'.repeat(60),
     'ABOUT THIS DOCUMENT',
@@ -48,13 +48,13 @@ function buildPDFContent(doc: DocumentItem): string {
   return lines.join('\n');
 }
 
-export function generateDocumentBlob(doc: DocumentItem): Blob {
-  const content = buildPDFContent(doc);
+export function generateDocumentBlob(doc: DocumentItem, title: string, description: string): Blob {
+  const content = buildPDFContent(doc, title, description);
   return new Blob([content], { type: 'application/pdf' });
 }
 
-export function downloadDocument(doc: DocumentItem): void {
-  const blob = generateDocumentBlob(doc);
+export function downloadDocument(doc: DocumentItem, title: string, description: string): void {
+  const blob = generateDocumentBlob(doc, title, description);
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;

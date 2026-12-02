@@ -1,7 +1,10 @@
+import type { TranslationKey } from '../i18n/translations';
+
 export interface DocumentItem {
   id: string;
-  title: string;
-  description: string;
+  titleKey: TranslationKey;
+  descriptionKey: TranslationKey;
+  categoryKey: TranslationKey;
   category: 'Brochures' | 'Data Sheets' | 'Other';
   fileType: string;
   fileSize: string;
@@ -27,11 +30,18 @@ export interface LeadInfo {
 export const CATEGORIES = ['Brochures', 'Data Sheets', 'Other'] as const;
 export type Category = typeof CATEGORIES[number];
 
+export const CATEGORY_KEYS: Record<Category, TranslationKey> = {
+  'Brochures': 'catBrochures',
+  'Data Sheets': 'catDataSheets',
+  'Other': 'catOther',
+};
+
 export const documents: DocumentItem[] = [
   {
     id: 'etera-t780-brochure',
-    title: 'Etera T780 Product Brochure',
-    description: 'Comprehensive overview of the Etera T780 smart Push-to-Talk device — features, specifications, and use cases.',
+    titleKey: 'docT780BrochureTitle',
+    descriptionKey: 'docT780BrochureDesc',
+    categoryKey: 'catBrochures',
     category: 'Brochures',
     fileType: 'PDF',
     fileSize: '2.4 MB',
@@ -39,8 +49,9 @@ export const documents: DocumentItem[] = [
   },
   {
     id: 'telo-te320-brochure',
-    title: 'Telo TE320 Product Brochure',
-    description: 'Discover the Telo TE320 entry-level smart PoC device with dual SIM support and ultra-loud speaker.',
+    titleKey: 'docTE320BrochureTitle',
+    descriptionKey: 'docTE320BrochureDesc',
+    categoryKey: 'catBrochures',
     category: 'Brochures',
     fileType: 'PDF',
     fileSize: '1.8 MB',
@@ -48,8 +59,9 @@ export const documents: DocumentItem[] = [
   },
   {
     id: 'telo-te590-brochure',
-    title: 'Telo TE590 Product Brochure',
-    description: 'Premium PTT device with dual camera system, advanced GPS tracking, and emergency alarm.',
+    titleKey: 'docTE590BrochureTitle',
+    descriptionKey: 'docTE590BrochureDesc',
+    categoryKey: 'catBrochures',
     category: 'Brochures',
     fileType: 'PDF',
     fileSize: '2.1 MB',
@@ -57,8 +69,9 @@ export const documents: DocumentItem[] = [
   },
   {
     id: 'm6l-brochure',
-    title: 'M6L Vehicle Unit Brochure',
-    description: 'Vehicle-mounted communication system for fleet operations with 25W power output.',
+    titleKey: 'docM6LBrochureTitle',
+    descriptionKey: 'docM6LBrochureDesc',
+    categoryKey: 'catBrochures',
     category: 'Brochures',
     fileType: 'PDF',
     fileSize: '1.5 MB',
@@ -66,8 +79,9 @@ export const documents: DocumentItem[] = [
   },
   {
     id: 'etera-t780-datasheet',
-    title: 'Etera T780 Data Sheet',
-    description: 'Full technical specifications including network bands, battery life, dimensions, and environmental ratings.',
+    titleKey: 'docT780DataSheetTitle',
+    descriptionKey: 'docT780DataSheetDesc',
+    categoryKey: 'catDataSheets',
     category: 'Data Sheets',
     fileType: 'PDF',
     fileSize: '420 KB',
@@ -75,8 +89,9 @@ export const documents: DocumentItem[] = [
   },
   {
     id: 'telo-te320-datasheet',
-    title: 'Telo TE320 Data Sheet',
-    description: 'Technical specifications for the Telo TE320 — connectivity, audio, battery, and physical specs.',
+    titleKey: 'docTE320DataSheetTitle',
+    descriptionKey: 'docTE320DataSheetDesc',
+    categoryKey: 'catDataSheets',
     category: 'Data Sheets',
     fileType: 'PDF',
     fileSize: '380 KB',
@@ -84,8 +99,9 @@ export const documents: DocumentItem[] = [
   },
   {
     id: 'telo-te590-datasheet',
-    title: 'Telo TE590 Data Sheet',
-    description: 'Complete technical specifications for the Telo TE590 premium PTT device.',
+    titleKey: 'docTE590DataSheetTitle',
+    descriptionKey: 'docTE590DataSheetDesc',
+    categoryKey: 'catDataSheets',
     category: 'Data Sheets',
     fileType: 'PDF',
     fileSize: '450 KB',
@@ -93,8 +109,9 @@ export const documents: DocumentItem[] = [
   },
   {
     id: 'm6l-datasheet',
-    title: 'M6L Vehicle Unit Data Sheet',
-    description: 'Technical specifications for the M6L vehicle-mounted communication system.',
+    titleKey: 'docM6LDataSheetTitle',
+    descriptionKey: 'docM6LDataSheetDesc',
+    categoryKey: 'catDataSheets',
     category: 'Data Sheets',
     fileType: 'PDF',
     fileSize: '350 KB',
@@ -102,8 +119,9 @@ export const documents: DocumentItem[] = [
   },
   {
     id: 'dispatcher-software-guide',
-    title: 'Dispatcher Software User Guide',
-    description: 'Complete user manual for the Phoenix Dispatcher Software — installation, configuration, and operation.',
+    titleKey: 'docDispatcherGuideTitle',
+    descriptionKey: 'docDispatcherGuideDesc',
+    categoryKey: 'catOther',
     category: 'Other',
     fileType: 'PDF',
     fileSize: '5.2 MB',
@@ -111,8 +129,9 @@ export const documents: DocumentItem[] = [
   },
   {
     id: 'poc-network-overview',
-    title: 'PoC Network Coverage Overview',
-    description: 'Nationwide coverage maps and network architecture documentation for Push-to-Talk over Cellular.',
+    titleKey: 'docNetworkOverviewTitle',
+    descriptionKey: 'docNetworkOverviewDesc',
+    categoryKey: 'catOther',
     category: 'Other',
     fileType: 'PDF',
     fileSize: '3.1 MB',
@@ -120,8 +139,9 @@ export const documents: DocumentItem[] = [
   },
   {
     id: 'comparison-traditional-poc',
-    title: 'Traditional Radio vs PoC Comparison',
-    description: 'Side-by-side comparison of traditional 2-way radio systems vs Push-to-Talk over Cellular technology.',
+    titleKey: 'docComparisonTitle',
+    descriptionKey: 'docComparisonDesc',
+    categoryKey: 'catOther',
     category: 'Other',
     fileType: 'PDF',
     fileSize: '1.2 MB',

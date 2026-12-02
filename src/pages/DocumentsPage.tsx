@@ -5,7 +5,7 @@ import Header from '../components/Header';
 import WhatsAppWidget from '../components/WhatsAppWidget';
 import LeadCaptureModal from '../components/LeadCaptureModal';
 import SEOHead from '../components/SEOHead';
-import { documents, CATEGORIES, type DocumentItem, type Category } from '../data/documents';
+import { documents, CATEGORIES, CATEGORY_KEYS, type DocumentItem, type Category } from '../data/documents';
 import { getStoredLead, addDownloadLog, type LeadInfo } from '../lib/downloadLog';
 import { downloadDocument } from '../lib/documentGenerator';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -33,8 +33,8 @@ export default function DocumentsPage() {
   const handleDownload = (doc: DocumentItem) => {
     const stored = getStoredLead();
     if (stored) {
-      addDownloadLog(doc.id, doc.title, stored as LeadInfo);
-      downloadDocument(doc);
+      addDownloadLog(doc.id, t(doc.titleKey), stored as LeadInfo);
+      downloadDocument(doc, t(doc.titleKey), t(doc.descriptionKey));
     } else {
       setSelectedDoc(doc);
     }
@@ -104,7 +104,7 @@ export default function DocumentsPage() {
                       : 'bg-white text-gray-600 hover:bg-gray-100 border border-gray-200'
                   }`}
                 >
-                  {tab}
+                  {tab === 'All' ? t('allCategories') : t(CATEGORY_KEYS[tab as Category])}
                   <span
                     className={`ml-2 text-xs ${
                       activeCategory === tab ? 'text-phoenix-100' : 'text-gray-400'
@@ -141,7 +141,7 @@ export default function DocumentsPage() {
                         <span
                           className={`px-2.5 py-1 rounded-full text-xs font-medium border ${categoryColors[doc.category]}`}
                         >
-                          {doc.category}
+                          {t(doc.categoryKey)}
                         </span>
                       </div>
                       <div className="absolute bottom-3 left-3">
@@ -154,10 +154,10 @@ export default function DocumentsPage() {
                     {/* Document info */}
                     <div className="p-5 flex-1 flex flex-col">
                       <h3 className="text-base font-semibold text-gray-900 mb-2 leading-snug">
-                        {doc.title}
+                        {t(doc.titleKey)}
                       </h3>
                       <p className="text-sm text-gray-500 leading-relaxed flex-1 mb-4">
-                        {doc.description}
+                        {t(doc.descriptionKey)}
                       </p>
 
                       <div className="flex items-center justify-between">

@@ -23,7 +23,7 @@ export default function CaseStudyDetail() {
         <div className="text-center">
           <h1 className="text-2xl font-bold text-gray-900 mb-4">{t('caseStudyNotFound')}</h1>
           <Link to="/case-studies" className="text-phoenix-600 hover:text-phoenix-700">
-            Back to Case Studies
+            {t('backToCaseStudies')}
           </Link>
         </div>
       </div>
